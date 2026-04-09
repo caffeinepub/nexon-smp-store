@@ -1,0 +1,116 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type ProductId = text;
+type Product = 
+ record {
+   category: Category;
+   description: text;
+   id: ProductId;
+   imageUrl: text;
+   isActive: bool;
+   name: text;
+   priceInCents: nat;
+ };
+type OrderStatus = 
+ variant {
+   completed;
+   failed;
+   pending;
+ };
+type OrderItem = 
+ record {
+   priceInCents: nat;
+   productId: ProductId;
+   productName: text;
+   quantity: nat;
+ };
+type OrderId = text;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   id: OrderId;
+   items: vec OrderItem;
+   minecraftUsername: text;
+   status: OrderStatus;
+   stripeSessionId: text;
+   totalInCents: nat;
+ };
+type Category = 
+ variant {
+   coins;
+   cosmetics;
+   crates;
+   ranks;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  adminAddProduct: (product: Product) -> ();
+  adminDeleteProduct: (id: ProductId) -> ();
+  adminListOrders: () -> (vec Order) query;
+  adminUpdateProduct: (product: Product) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  confirmOrder: (sessionId: text) -> ();
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  createOrder: (minecraftUsername: text, items: vec OrderItem,
+   stripeSessionId: text) -> (OrderId);
+  getCallerUserRole: () -> (UserRole) query;
+  getOrder: (orderId: OrderId) -> (opt Order) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getProducts: () -> (vec Product) query;
+  getProductsByCategory: (category: Category) -> (vec Product) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  searchProducts: (searchTerm: text) -> (vec Product) query;
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+}

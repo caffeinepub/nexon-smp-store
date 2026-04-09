@@ -1,0 +1,68 @@
+// Version: 1.0.0
+type Category__936342486 = {#coins; #cosmetics; #crates; #ranks};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderId__197865225 = Text;
+type OrderItem__467338913 =
+  {
+    priceInCents : Nat;
+    productId : ProductId__160010635;
+    productName : Text;
+    quantity : Nat
+  };
+type OrderStatus__779044463 = {#completed; #failed; #pending};
+type Order__891188967 =
+  {
+    createdAt : Timestamp__301639476;
+    id : OrderId__197865225;
+    items : [OrderItem__467338913];
+    minecraftUsername : Text;
+    status : OrderStatus__779044463;
+    stripeSessionId : Text;
+    totalInCents : Nat
+  };
+type ProductId__160010635 = Text;
+type Product__432092776 =
+  {
+    category : Category__936342486;
+    description : Text;
+    id : ProductId__160010635;
+    imageUrl : Text;
+    isActive : Bool;
+    name : Text;
+    priceInCents : Nat
+  };
+type StripeConfiguration__96897619 =
+  {allowedCountries : [Text]; secretKey : Text};
+type Timestamp__301639476 = Int;
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable var orderCounter : Nat;
+  stable orders :
+    {
+      var root : Node__46230540<OrderId__197865225, Order__891188967>;
+      var size : Nat__490723111
+    };
+  stable products :
+    {
+      var root : Node__46230540<ProductId__160010635, Product__432092776>;
+      var size : Nat__490723111
+    };
+  stable var stripeConfiguration : ?StripeConfiguration__96897619
+};

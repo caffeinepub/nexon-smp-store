@@ -1,0 +1,24 @@
+{
+  "overview": "NEXON SMP STORE is a dark Minecraft-themed online store for players to browse and purchase in-game perks including ranks, cosmetics, crates, and coin bundles. Features a Stripe-powered checkout with Minecraft username entry and an admin panel for managing products and orders.",
+  "features": [
+    "Product catalog with Ranks, Cosmetics, Crates & Coins categories",
+    "Shopping cart with quantity adjustment and subtotal",
+    "Stripe checkout with Minecraft username input",
+    "Order confirmation with order ID",
+    "Admin dashboard for product and order management",
+    "Image uploads via object storage",
+    "Dark Minecraft aesthetic with emerald green accents",
+    "Responsive design for desktop and mobile"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "minecraft",
+    "game-store",
+    "e-commerce",
+    "gaming",
+    "server-store",
+    "stripe",
+    "dark-theme"
+  ],
+  "last_updated": "2026-04-09T06:01:49.134Z"
+}
